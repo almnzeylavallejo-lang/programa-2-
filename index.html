@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Números Pares entre A y B</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #81ecec, #74b9ff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .contenedor {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+    input, button {
+      margin: 10px 0;
+      padding: 10px;
+      width: 90%;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #0984e3;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0652dd;
+    }
+    #resultado {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #2d3436;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h2>Números Pares</h2>
+    <input type="number" id="valorA" placeholder="Número inicial (a)">
+    <input type="number" id="valorB" placeholder="Número final (b)">
+    <button onclick="mostrarPares()">Mostrar Pares</button>
+    <p id="resultado"></p>
+  </div>
+
+  <script>
+    // Función que almacena los números pares en un arreglo
+    function obtenerPares(a, b) {
+      const pares = [];
+      for (let i = a; i <= b; i++) {
+        if (i % 2 === 0) {
+          pares.push(i);
+        }
+      }
+      return pares;
+    }
+
+    // Función que toma los valores del usuario y muestra el resultado
+    function mostrarPares() {
+      const a = parseInt(document.getElementById("valorA").value);
+      const b = parseInt(document.getElementById("valorB").value);
+
+      if (isNaN(a) || isNaN(b)) {
+        document.getElementById("resultado").textContent = "⚠️ Ingresa valores válidos.";
+        return;
+      }
+
+      if (a > b) {
+        document.getElementById("resultado").textContent = "⚠️ El valor inicial debe ser menor o igual que el final.";
+        return;
+      }
+
+      const pares = obtenerPares(a, b);
+      document.getElementById("resultado").textContent = 
+        pares.length > 0 
+        ? `Números pares: ${pares.join(", ")}`
+        : "No hay números pares en este rango.";
+    }
+  </script>
+</body>
+</html>
